@@ -963,6 +963,10 @@ video {
   padding-top: 3rem;
   padding-bottom: 3rem;
 }
+.py-14 {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
 .py-16 {
   padding-top: 4rem;
   padding-bottom: 4rem;
@@ -986,6 +990,9 @@ video {
 .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
+}
+.pb-1 {
+  padding-bottom: 0.25rem;
 }
 .pb-14 {
   padding-bottom: 3.5rem;
@@ -1103,6 +1110,9 @@ video {
 .underline-offset-4 {
   text-underline-offset: 4px;
 }
+.underline-offset-8 {
+  text-underline-offset: 8px;
+}
 .opacity-0 {
   opacity: 0;
 }
@@ -1142,36 +1152,48 @@ video {
 .\[image-orientation\:from-image\] {
   image-orientation: from-image;
 }
+
 .hover\:underline:hover {
   text-decoration-line: underline;
 }
+
 .focus\:border-ink:focus {
   --tw-border-opacity: 1;
   border-color: rgb(38 35 31 / var(--tw-border-opacity, 1));
 }
+
 .focus\:outline-none:focus {
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
+
 .disabled\:opacity-40:disabled {
   opacity: 0.4;
 }
+
 .group:hover .group-hover\:underline {
   text-decoration-line: underline;
 }
+
 @media (prefers-reduced-motion: reduce) {
 
   .motion-reduce\:transition-none {
     transition-property: none;
   }
 }
+
 @media (min-width: 640px) {
 
   .sm\:columns-2 {
     -moz-columns: 2;
          columns: 2;
   }
+
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
 @media (min-width: 768px) {
 
   .md\:order-1 {
@@ -1212,6 +1234,10 @@ video {
 
   .md\:gap-12 {
     gap: 3rem;
+  }
+
+  .md\:gap-6 {
+    gap: 1.5rem;
   }
 
   .md\:py-20 {
@@ -1265,11 +1291,16 @@ video {
     line-height: 1;
   }
 }
+
 @media (min-width: 1024px) {
 
   .lg\:columns-3 {
     -moz-columns: 3;
          columns: 3;
+  }
+
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .lg\:gap-16 {
