@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { BirthdayMosaic } from "@/components/Portfolio";
-import { getWorks } from "@/lib/data";
+import { getCategoryWorks } from "@/lib/works";
+
 export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Birthday photography",
   description: "First birthdays, milestone surprises and family parties, photographed by Saaral Studio.",
   alternates: { canonical: "/birthdays" },
 };
+
 export default async function Birthdays() {
-  const works = await getWorks("birthday");
+  const works = await getCategoryWorks("birthday");
   return (
     // Charcoal panel gives birthdays their own room, distinct from the ivory wedding pages.
     <div className="-mb-24 bg-ink pb-32 text-ivory">
