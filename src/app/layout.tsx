@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Hanken_Grotesk } from "next/font/google";
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import "./globals.css";
 import { site } from "@/lib/site";
 import Header from "@/components/Header";

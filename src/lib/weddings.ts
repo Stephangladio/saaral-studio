@@ -15,28 +15,25 @@ const client = () =>
 // cache() lets generateMetadata and the page share one lookup per request.
 export const getWedding = cache(async (id: string): Promise<Wedding | null> => {
     const supabase = client();
-    const { data: work, error } = await supabase
-        .from("works")
-        .select("id, category, title, story, image_url")
-        .eq("id", id)
-        .eq("category", "wedding")
-        .maybeSingle();
-    if (error || !work) return null;
 
-    // Cover photo first, then the extra photos from work_images.
-    const { data: extra, error: extraError } = await supabase
-        .from("work_images")
-        .select("image_url")
-        .eq("work_id", id)
-        .order("sort")
-        .order("id");
+    // Both queries start together, so the page waits for one round trip instead of two.
+    const [workRes, extraRes] = await Promise.all([
+        supabase
+            .from("works")
+            .select("id, category, title, story, image_url")
+            .eq("id", id)
+            .eq("category", "wedding")
+            .maybeSingle(),
+        supabase.from("work_images").select("image_url").eq("work_id", id).order("sort").order("id"),
+    ]);
 
-    // An empty result with no error usually means a missing row-level-security read policy.
-    if (extraError) console.error(`work_images query failed for work ${id}:`, extraError.message);
+    const work = workRes.data;
+    if (workRes.error || !work) return null;
+    if (extraRes.error) console.error(`work_images query failed for work ${id}:`, extraRes.error.message);
 
     const photos = Array.from(
         new Set(
-            [work.image_url, ...(extra ?? []).map((r) => r.image_url)]
+            [work.image_url, ...(extraRes.data ?? []).map((r) => r.image_url)]
                 .map((u) => (typeof u === "string" ? u.trim() : ""))
                 .filter(Boolean)
         )
